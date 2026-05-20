@@ -1,0 +1,41 @@
+services:
+  pg-db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${PG_DATABASE_USER:-postgres}
+      - POSTGRES_DB=${PG_DATABASE_NAME:-powersync_mikro_orm}
+      - POSTGRES_PASSWORD=${PG_DATABASE_PASSWORD:-postgres}
+      - PGPORT=${PG_DATABASE_PORT:-5432}
+    volumes:
+      - pg_data:/var/lib/postgresql
+    ports:
+      - "${PG_DATABASE_PORT:-5432}:${PG_DATABASE_PORT:-5432}"
+    command: ["postgres", "-c", "wal_level=logical"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_DATABASE_USER:-postgres} -d ${PG_DATABASE_NAME:-powersync_mikro_orm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pg-storage:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${PG_STORAGE_DATABASE_USER:-postgres}
+      - POSTGRES_DB=${PG_STORAGE_DATABASE_NAME:-powersync_storage}
+      - POSTGRES_PASSWORD=${PG_STORAGE_DATABASE_PASSWORD:-postgres}
+      - PGPORT=${PG_STORAGE_DATABASE_PORT:-5431}
+    volumes:
+      - pg_storage_data:/var/lib/postgresql
+    ports:
+      - "${PG_STORAGE_DATABASE_PORT:-5431}:${PG_STORAGE_DATABASE_PORT:-5431}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_STORAGE_DATABASE_USER:-postgres} -d ${PG_STORAGE_DATABASE_NAME:-powersync_storage}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:
+  pg_storage_data:

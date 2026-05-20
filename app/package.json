@@ -1,0 +1,55 @@
+{
+  "name": "@powersync/mikro-orm-articles-demo",
+  "version": "0.2.3",
+  "license": "CC0-1.0",
+  "private": true,
+  "packageManager": "pnpm@11.1.1",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint-staged": "lint-staged",
+    "prepare:husky": "husky",
+    "preview": "vite preview",
+    "start": "pnpm build && pnpm preview"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.5",
+    "@journeyapps/wa-sqlite": "^1.5.0",
+    "@mui/icons-material": "^5.15.15",
+    "@mui/material": "^5.15.12",
+    "@mui/x-data-grid": "^6.19.6",
+    "@powersync/mikro-orm": "workspace:*",
+    "@powersync/common": "^1.53.1",
+    "@powersync/react": "^1.10.0",
+    "@powersync/web": "^1.38.1",
+    "buffer": "^5.7.1",
+    "formik": "^2.4.6",
+    "js-logger": "^1.6.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.3",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/react": "^18.2.64",
+    "@types/react-dom": "^18.2.21",
+    "@types/uuid": "^11.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "prettier": "^3.2.5",
+    "prettier-plugin-embed": "^0.4.15",
+    "prettier-plugin-sql": "^0.18.1",
+    "typescript": "^5.4.2",
+    "vite": "^8.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@journeyapps/wa-sqlite"
+    ]
+  }
+}

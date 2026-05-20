@@ -1,0 +1,38 @@
+{
+  "name": "@powersync/mikro-orm",
+  "version": "0.0.1",
+  "description": "Experimental MikroORM driver for PowerSync local SQLite databases.",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "powersync",
+    "mikro-orm",
+    "sqlite",
+    "experimental"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "pnpm compile",
+    "clean": "pnpm run -T rimraf ./dist ./tsconfig.build.tsbuildinfo",
+    "compile": "pnpm exec tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@mikro-orm/sql": "7.0.17",
+    "@powersync/common": "latest",
+    "@powersync/kysely-driver": "latest",
+    "better-sqlite3": "12.10.0",
+    "kysely": "0.29.2"
+  },
+  "devDependencies": {
+    "@mikro-orm/core": "^7.0.17"
+  },
+  "peerDependencies": {
+    "@mikro-orm/core": "7.0.17"
+  },
+  "engines": {
+    "node": ">= 22.17.0"
+  }
+}

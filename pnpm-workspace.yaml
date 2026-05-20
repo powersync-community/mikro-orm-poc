@@ -1,0 +1,13 @@
+packages:
+  - backend
+  - app
+  - packages/*
+
+allowBuilds:
+  "@journeyapps/wa-sqlite": true
+  argon2: false
+  better-sqlite3: false
+  esbuild: false
+  yarn: false
+patchedDependencies:
+  '@powersync/kysely-driver': patches/@powersync__kysely-driver.patch

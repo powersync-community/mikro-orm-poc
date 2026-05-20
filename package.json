@@ -1,0 +1,14 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "dev:local": "node scripts/local-dev.ts"
+  },
+  "keywords": [],
+  "devDependencies": {
+    "powersync": "^0.9.4"
+  },
+  "packageManager": "pnpm@11.0.0"
+}

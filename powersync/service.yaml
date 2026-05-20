@@ -1,0 +1,60 @@
+# Adds YAML Schema support for VSCode users with the YAML extension installed. This enables features like validation and autocompletion based on the provided schema.
+# yaml-language-server: $schema=https://unpkg.com/@powersync/cli-schemas@latest/json-schema/service-config.json
+
+# PowerSync self-hosted config – source-of-truth template with all schema options as valid YAML.
+# Docs: https://docs.powersync.com/self-hosting
+
+# [required] Service type identifier.
+_type: self-hosted
+
+# [optional] Telemetry configuration for service monitoring.
+# See https://docs.powersync.com/self-hosting/telemetry
+telemetry:
+  # When true, disables sharing of anonymized telemetry data. Default: false.
+  disable_telemetry_sharing: false
+
+# -----------------------------------------------------------------------------
+# [required] REPLICATION – configuration for data replication; array of data source connections
+# Connection: `uri` and `password` are required for a complete connection. Alternatively omit `uri`
+# and provide individual fields (hostname, port, database, username, password, etc.); they are used
+# to construct the connection URI.
+# -----------------------------------------------------------------------------
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_DATA_SOURCE_URI
+      sslmode: disable
+# -----------------------------------------------------------------------------
+# Sync Storage – configuration for the storage backend.
+# -----------------------------------------------------------------------------
+storage:
+  type: postgresql
+  uri: !env PS_STORAGE_SOURCE_URI
+  sslmode: disable
+
+port: !env PS_PORT
+
+# -----------------------------------------------------------------------------
+# SYNC CONFIG – configuration for Sync Streams/Sync Rules that define which data is synced to each user.
+# -----------------------------------------------------------------------------
+# One of path or content is supported. path is the most common (file reference).
+sync_config:
+  # Path to the sync config YAML file (sync rules).
+  path: sync-config.yaml
+
+# -----------------------------------------------------------------------------
+# [optional] API – API service configuration and parameters
+# -----------------------------------------------------------------------------
+api:
+  # API access tokens for administrative operations (e.g. CLI link). Use a strong token in production.
+  tokens:
+    - !env PS_API_TOKEN
+
+# -----------------------------------------------------------------------------
+# CLIENT AUTH (optional) – configuration for client authentication mechanisms
+# -----------------------------------------------------------------------------
+client_auth:
+  audience:
+    - powersync-dev
+    - powersync
+  jwks_uri: !env PS_JWKS_URL
