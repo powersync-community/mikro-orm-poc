@@ -5,7 +5,6 @@ import { createSystemResources, type SystemResources } from '@/library/powersync
 import { DemoConnector } from '@/library/powersync/DemoConnector';
 import { CircularProgress } from '@mui/material';
 import { PowerSyncContext } from '@powersync/react';
-import { SyncStreamConnectionMethod } from '@powersync/web';
 import Logger from 'js-logger';
 import React, { Suspense } from 'react';
 
@@ -60,7 +59,7 @@ const AuthAwareSystemProvider = ({ children }: { children: React.ReactNode }) =>
 
   React.useEffect(() => {
     if (resources && token && isAuthenticated) {
-      resources.powerSync.connect(connector, { connectionMethod: SyncStreamConnectionMethod.HTTP });
+      resources.powerSync.connect(connector);
     } else {
       resources?.powerSync.disconnect();
     }

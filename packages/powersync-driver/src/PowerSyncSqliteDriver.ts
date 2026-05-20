@@ -10,67 +10,50 @@ import type { AbstractPowerSyncDatabase, DBAdapter } from '@powersync/common';
 import { PowerSyncDialect } from '@powersync/kysely-driver';
 import type { Dialect } from 'kysely';
 
-export type PowerSyncSqliteDatabaseTarget =
-  | AbstractPowerSyncDatabase
-  | DBAdapter
-  | {
-      database: DBAdapter;
-    };
-
-export interface PowerSyncSqliteDriverOptions {
-  powerSync?: PowerSyncSqliteDatabaseTarget;
-  db?: PowerSyncSqliteDatabaseTarget;
-  database?: PowerSyncSqliteDatabaseTarget;
+export type PowerSyncDatabaseLike = {
+  database: DBAdapter
 }
 
-export type PowerSyncSqliteOptions = Omit<Partial<Options<PowerSyncSqliteDriver>>, 'driver' | 'driverOptions'>;
+export type PowerSyncSqliteDriverOptions = Omit<Partial<Options<PowerSyncSqliteDriver>>, 'driver' | 'driverOptions'> & {
+  powerSync: PowerSyncDatabaseLike;
+}
 
 export function definePowerSyncSqliteConfig(
-  database: PowerSyncSqliteDatabaseTarget,
-  options: PowerSyncSqliteOptions = {}
+  options: PowerSyncSqliteDriverOptions,
 ): Partial<Options<PowerSyncSqliteDriver>> {
   // Convenience entrypoint for experiments that already own a PowerSync database
   // instance and only need MikroORM wired to it.
   return defineConfig({
     driver: PowerSyncSqliteDriver,
-    dbName: ':memory:',
+    dbName: options.powerSync.database.name,
     implicitTransactions: false,
     ...options,
     // MikroORM deep-merges config values with clone.js. Passing the live
     // database target directly would clone it and strip runtime state.
-    driverOptions: () => ({ database })
+    driverOptions: () => ({powerSync: options.powerSync})
   } as Partial<Options<PowerSyncSqliteDriver>>);
 }
 
 export class PowerSyncSqliteConnection extends BaseSqliteConnection {
-  #database?: DBAdapter;
 
   override createKyselyDialect(options: Dictionary & PowerSyncSqliteDriverOptions): Dialect {
-    const database = resolveDatabaseTarget(options.powerSync ?? options.db ?? options.database);
-    if (!database) {
+    const {powerSync} = options
+    if (!powerSync) {
       throw new Error('PowerSyncSqliteDriver requires a PowerSync database or DBAdapter target via driverOptions.database.');
     }
-
-    this.#database = database;
 
     // This is the actual driver handoff: MikroORM still uses its SQLite platform,
     // but Kysely executes through the PowerSync-compatible database adapter
     // instead of better-sqlite3.
-    return new PowerSyncDialect({ db: database as unknown as AbstractPowerSyncDatabase }) as unknown as Dialect;
+    return new PowerSyncDialect(
+      // TODO, it would be great if our Kysely driver accepted a DBAdapter here instead
+      // Reason for this is we'd like to instantiate MikroORM with a DBAdapter to perform migrations 
+      // before configuring the PowerSyncDatabase.
+      {db: powerSync.database as unknown as AbstractPowerSyncDatabase}
+    ) as unknown as Dialect; // The cast here is due to potential Kysely version mismatches.
   }
 }
 
-function resolveDatabaseTarget(target: PowerSyncSqliteDatabaseTarget | undefined): DBAdapter | undefined {
-  if (!target) {
-    return undefined;
-  }
-
-  if ('database' in target) {
-    return target.database;
-  }
-
-  return target;
-}
 
 // The ORM-facing driver intentionally keeps SqlitePlatform. The experiment is
 // about swapping the SQL execution layer, not changing MikroORM's SQLite rules.
@@ -86,7 +69,7 @@ export class PowerSyncSqliteDriver extends AbstractSqlDriver<PowerSyncSqliteConn
 }
 
 export class PowerSyncSqliteMikroORM extends SqlMikroORM<PowerSyncSqliteDriver> {
-  constructor(options: PowerSyncSqliteOptions) {
+  constructor(options: PowerSyncSqliteDriverOptions) {
     super(
       defineConfig({
         driver: PowerSyncSqliteDriver,

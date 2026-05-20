@@ -3,9 +3,7 @@ export * from './compatibleQuery.js';
 export * from './PowerSyncSqliteDriver.js';
 export {
   definePowerSyncSqliteConfig,
-  PowerSyncSqliteMikroORM,
-  type PowerSyncSqliteDatabaseTarget,
-  type PowerSyncSqliteOptions
+  PowerSyncSqliteMikroORM
 } from './PowerSyncSqliteDriver.js';
 
 import { type AbstractSqlDriver, SqlEntityManager } from '@mikro-orm/sql';
