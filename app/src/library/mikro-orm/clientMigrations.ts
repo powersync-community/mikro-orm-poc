@@ -1,31 +1,20 @@
 import type { PowerSyncSqliteMikroORM } from '@powersync/mikro-orm';
-import { AppSchema } from '@/library/powersync/AppSchema';
-import { Schema, type DBAdapter } from '@powersync/web';
+import { Migration20260521085846 } from './migrations/Migration20260521085846';
+import { Migration20260521090000 } from './migrations/Migration20260521090000';
 
-const RAW_TABLE_WRITE_OPERATIONS = ['INSERT', 'UPDATE', 'DELETE'] as const;
+// The web app bundle cannot rely on MikroORM's filesystem-based migration
+// discovery, so client migrations are imported and listed explicitly here.
+export const CLIENT_MIGRATIONS = [
+  {
+    name: 'Migration20260521085846',
+    class: Migration20260521085846,
+  },
+  {
+    name: 'Migration20260521090000',
+    class: Migration20260521090000,
+  },
+];
 
-export async function runClientMigrations(orm: PowerSyncSqliteMikroORM, database: DBAdapter) {
-  await orm.schema.update();
-  await createRawTableCrudTriggers(database);
-}
-
-async function createRawTableCrudTriggers(database: DBAdapter) {
-  for (const rawTable of AppSchema.rawTables) {
-    const tableJson = JSON.stringify(Schema.rawTableToJson(rawTable));
-
-    for (const writeOperation of RAW_TABLE_WRITE_OPERATIONS) {
-      const triggerName = `ps_raw_${rawTable.name}_${writeOperation.toLowerCase()}`;
-
-      await database.execute(`DROP TRIGGER IF EXISTS ${quoteIdentifier(triggerName)}`);
-      await database.execute('SELECT powersync_create_raw_table_crud_trigger(?, ?, ?)', [
-        tableJson,
-        triggerName,
-        writeOperation,
-      ]);
-    }
-  }
-}
-
-function quoteIdentifier(identifier: string) {
-  return `"${identifier.replaceAll('"', '""')}"`;
+export async function runClientMigrations(orm: PowerSyncSqliteMikroORM) {
+  await orm.migrator.up();
 }

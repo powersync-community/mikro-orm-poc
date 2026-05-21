@@ -13,8 +13,8 @@ export const UserSchema = defineEntity({
     fullName: p.string().nullable().name('full_name'),
     email: p.string().nullable(),
     bio: p.string().nullable(),
-    social: p.string().nullable(),
-  },
+    social: p.string().nullable()
+  }
 });
 
 export const ArticleSchema = defineEntity({
@@ -28,8 +28,8 @@ export const ArticleSchema = defineEntity({
     title: p.string(),
     description: p.string().nullable(),
     text: p.string(),
-    authorId: p.string().nullable().name('author_id'),
-  },
+    authorId: p.string().nullable().name('author_id')
+  }
 });
 
 export const TagSchema = defineEntity({
@@ -39,8 +39,8 @@ export const TagSchema = defineEntity({
     id: p.uuid().primary(),
     createdAt: p.string().nullable().name('created_at'),
     updatedAt: p.string().nullable().name('updated_at'),
-    name: p.string(),
-  },
+    name: p.string()
+  }
 });
 
 export const ArticleTagSchema = defineEntity({
@@ -49,8 +49,8 @@ export const ArticleTagSchema = defineEntity({
   properties: {
     id: p.uuid().primary(),
     articleId: p.string().name('article_id'),
-    tagId: p.string().name('tag_id'),
-  },
+    tagId: p.string().name('tag_id')
+  }
 });
 
 export const CommentSchema = defineEntity({
@@ -63,6 +63,6 @@ export const CommentSchema = defineEntity({
     text: p.string(),
     articleId: p.string().name('article_id'),
     authorId: p.string().nullable().name('author_id'),
-    deletedAt: p.string().nullable().name('deleted_at'),
-  },
+    deletedAt: p.string().nullable().name('deleted_at')
+  }
 });

@@ -73,38 +73,40 @@ const articles = await orm.em.find(LocalArticle, {}, {
 });
 ```
 
-For raw-table migrations, open the underlying adapter first, run MikroORM schema
-tooling against it, create PowerSync raw-table CRUD triggers, then construct
-PowerSync with the same adapter:
+For raw-table migrations, open the underlying adapter first, run MikroORM
+migrations against it, then construct PowerSync with the same adapter:
+
+Generate entity-derived table migrations with MikroORM's CLI against a
+Node-side SQLite config, then manually import those migration classes in the
+browser bundle. Keep PowerSync raw-table CRUD trigger setup in a follow-up
+manual migration because it is not part of MikroORM entity metadata.
 
 ```ts
-import { PowerSyncDatabase, Schema, WASQLiteOpenFactory } from '@powersync/web';
+import { PowerSyncDatabase, WASQLiteOpenFactory } from '@powersync/web';
 import { PowerSyncSqliteMikroORM, definePowerSyncSqliteConfig } from '@powersync/mikro-orm';
+import { Migrator } from '@mikro-orm/migrations';
+import { Migration20260521085846 } from './migrations/Migration20260521085846';
+import { Migration20260521090000 } from './migrations/Migration20260521090000';
 
 const adapter = new WASQLiteOpenFactory({ dbFilename: 'app.db' }).openDB();
 
 const orm = await PowerSyncSqliteMikroORM.init(
-  definePowerSyncSqliteConfig(
-    { database: adapter },
-    {
-      entities: [LocalArticle, LocalComment, LocalUser],
-      dbName: ':memory:'
+  definePowerSyncSqliteConfig({
+    powerSync: { database: adapter },
+    entities: [LocalArticle, LocalComment, LocalUser],
+    extensions: [Migrator],
+    migrations: {
+      migrationsList: [
+        { name: 'Migration20260521085846', class: Migration20260521085846 },
+        { name: 'Migration20260521090000', class: Migration20260521090000 },
+      ],
+      snapshot: false,
+      transactional: false,
     }
-  )
+  })
 );
 
-await orm.schema.update();
-
-for (const rawTable of AppSchema.rawTables) {
-  const rawTableJson = JSON.stringify(Schema.rawTableToJson(rawTable));
-
-  for (const write of ['INSERT', 'UPDATE', 'DELETE']) {
-    await adapter.execute(
-      'SELECT powersync_create_raw_table_crud_trigger(?, ?, ?)',
-      [rawTableJson, `ps_raw_${rawTable.name}_${write.toLowerCase()}`, write]
-    );
-  }
-}
+await orm.migrator.up();
 
 const powerSync = new PowerSyncDatabase({
   database: adapter,

@@ -34,7 +34,23 @@ pnpm --filter @powersync/mikro-orm-articles-demo build
 
 The app uses PowerSync raw tables, so `src/library/powersync/AppSchema.ts` only declares the synced table names. The local SQLite table definitions come from the client-side MikroORM entities in `src/library/mikro-orm/entities.ts`.
 
-On startup, `src/library/powersync/createSystemResources.ts` opens a WA-SQLite `DBAdapter`, passes `{ database: adapter }` to MikroORM, runs `src/library/mikro-orm/clientMigrations.ts`, and only then creates the `PowerSyncDatabase` with that same adapter. The migration step creates/updates the local raw tables and installs the raw-table CRUD triggers PowerSync needs to observe local writes. `SystemProvider` shows a loading state while that async setup runs, then renders the PowerSync and MikroORM providers with the ready resources. Keep the client entities in sync with the PowerSync sync rules when adding or changing synced columns.
+On startup, `src/library/powersync/createSystemResources.ts` opens a WA-SQLite `DBAdapter`, passes `{ database: adapter }` to MikroORM, runs the statically registered MikroORM client migrations from `src/library/mikro-orm/clientMigrations.ts`, and only then creates the `PowerSyncDatabase` with that same adapter.
+
+Use MikroORM's CLI config at `mikro-orm.config.ts` to generate table migrations from the client entities:
+
+```bash
+pnpm --filter @powersync/mikro-orm-articles-demo migration:create
+```
+
+The config uses MikroORM's Node SQLite dialect only for migration tooling. The browser app still uses the PowerSync SQLite driver in `src/library/powersync/createSystemResources.ts`, then manually imports the generated migration classes through `src/library/mikro-orm/clientMigrations.ts`. The generated `.snapshot-*.json` file must be committed with migrations, otherwise the CLI has no previous client schema to diff against and will generate another full table-creation migration.
+
+The current table migration was generated with:
+
+```bash
+pnpm --filter @powersync/mikro-orm-articles-demo migration:create -- --initial
+```
+
+PowerSync raw-table CRUD triggers are not derived from MikroORM entity metadata, so keep them in explicit follow-up migrations. The current trigger migration was created manually after the table migration and then added to `CLIENT_MIGRATIONS` after the generated table migration. Keep the client entities in sync with the PowerSync sync rules when adding or changing synced columns.
 
 ## Environment Variables
 
