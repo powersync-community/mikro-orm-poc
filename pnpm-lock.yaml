@@ -12,8 +12,8 @@ importers:
   .:
     devDependencies:
       powersync:
-        specifier: ^0.9.4
-        version: 0.9.4(@types/json-schema@7.0.15)(@types/node@25.7.0)(babel-plugin-macros@3.1.0)
+        specifier: ^0.9.6
+        version: 0.9.6(@types/json-schema@7.0.15)(@types/node@25.9.1)(babel-plugin-macros@3.1.0)
       prettier:
         specifier: ^3.2.5
         version: 3.8.3
@@ -42,17 +42,17 @@ importers:
         specifier: ^6.19.6
         version: 6.20.4(@mui/material@5.18.0(@emotion/react@11.14.0(@types/react@18.3.28)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.28)(react@18.3.1))(@types/react@18.3.28)(react@18.3.1))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@mui/system@5.18.0(@emotion/react@11.14.0(@types/react@18.3.28)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.28)(react@18.3.1))(@types/react@18.3.28)(react@18.3.1))(@types/react@18.3.28)(react@18.3.1))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@powersync/common':
-        specifier: ^1.53.1
-        version: 1.53.1
+        specifier: ^1.53.2
+        version: 1.53.2
       '@powersync/mikro-orm':
         specifier: workspace:*
         version: link:../packages/powersync-driver
       '@powersync/react':
         specifier: ^1.10.0
-        version: 1.10.0(@powersync/common@1.53.1)(react@18.3.1)
+        version: 1.10.0(@powersync/common@1.53.2)(react@18.3.1)
       '@powersync/web':
-        specifier: ^1.38.1
-        version: 1.38.1(@journeyapps/wa-sqlite@1.7.0)(@powersync/common@1.53.1)
+        specifier: ^1.38.2
+        version: 1.38.2(@journeyapps/wa-sqlite@1.7.0)(@powersync/common@1.53.2)
       buffer:
         specifier: ^5.7.1
         version: 5.7.1
@@ -168,10 +168,10 @@ importers:
         version: 7.0.17(@mikro-orm/core@7.0.17)
       '@powersync/common':
         specifier: latest
-        version: 1.53.1
+        version: 1.53.2
       '@powersync/kysely-driver':
         specifier: latest
-        version: 1.3.3(patch_hash=1f0d58840f3be5efa23894c0332e7f7976edf66160c761a995529abb07431d24)(@powersync/common@1.53.1)
+        version: 1.3.3(patch_hash=1f0d58840f3be5efa23894c0332e7f7976edf66160c761a995529abb07431d24)(@powersync/common@1.53.2)
       better-sqlite3:
         specifier: 12.10.0
         version: 12.10.0
@@ -195,8 +195,8 @@ packages:
     peerDependencies:
       '@types/json-schema': ^7.0.15
 
-  '@babel/code-frame@7.29.0':
-    resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}
+  '@babel/code-frame@7.29.7':
+    resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
     engines: {node: '>=6.9.0'}
 
   '@babel/generator@7.29.1':
@@ -217,6 +217,10 @@ packages:
 
   '@babel/helper-validator-identifier@7.28.5':
     resolution: {integrity: sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/helper-validator-identifier@7.29.7':
+    resolution: {integrity: sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/parser@7.29.3':
@@ -624,9 +628,6 @@ packages:
       '@types/node':
         optional: true
 
-  '@journeyapps-labs/common-sdk@1.0.2':
-    resolution: {integrity: sha512-bPFrrSGdVnaVFe6ymc/desjZk02gQ8f0EKggrU1/BQIeFJvGeQ804iOJsIYmUVU1fv4qNmJD0mD0GUjxu93Z8g==}
-
   '@journeyapps-labs/common-sdk@1.0.4':
     resolution: {integrity: sha512-KNzIuYftc8+7qHGWkUnhJKfIBGx7Stbmk66vdhuCkZyIGKrmaqTQzbVDHUyBS/SO+2+K5T2W2QfSVT5zHij99A==}
 
@@ -641,9 +642,6 @@ packages:
 
   '@journeyapps-labs/micro-schema@1.0.3':
     resolution: {integrity: sha512-3n8d64jgDc/XJwGD8QRarfZs+JqEmuIbT9hEyY8nZR0IKsBkZEe6G9QYKm0tur6tisKs0YIcDcWjfzYcxRfmag==}
-
-  '@journeyapps-labs/micro-streaming@1.0.1':
-    resolution: {integrity: sha512-woWFNtPwKZwTz5NQ4RUecGOPXXO/W/KLkx8YOx9mvZ7XY3Lx1bDRpI1i6ZSBPeix+IBbl+bs394R0qlFliI1cg==}
 
   '@journeyapps-labs/micro-streaming@1.0.2':
     resolution: {integrity: sha512-CdgWC817TmbTof7IL6Oy0hCF1KCa6RXogh2uEbOYRNz+XwC1q3KQeChp38qQXvaZZtqdIsiMlZGiGGa638eTFw==}
@@ -809,28 +807,28 @@ packages:
       '@emnapi/core': ^1.7.1
       '@emnapi/runtime': ^1.7.1
 
-  '@oclif/core@4.11.2':
-    resolution: {integrity: sha512-LWDalCgy+hYyAkLa9sMIXMXk6ws5RzQhVnkmfXtVIIyEEYigbXQ/9/x+s76p53MiXxNc6SJB7lfwkPF+SdzfMQ==}
+  '@oclif/core@4.11.4':
+    resolution: {integrity: sha512-URwiQ5ALx/sJ2iH4vzXEd+H4K6NAI7LRs6Jag3hrgKEpGmaE6alfRC8qjO4GIgb6A3ACaJumqP9twi/M9ywdHQ==}
     engines: {node: '>=18.0.0'}
 
-  '@oclif/plugin-autocomplete@3.2.49':
-    resolution: {integrity: sha512-+rrAZ468bW/B9uVrn6sEnFYepy3M1N/BWht8mHzhFIFCIduPSoE+8MweROxZLOGBZrXGWt0iavuPQmy0eaXRfQ==}
+  '@oclif/plugin-autocomplete@3.2.50':
+    resolution: {integrity: sha512-SQRIJSYue/1tIn7X55W/97gTb8UkSoHeFAcBng2r2YMJyWj8uB1DtFl28D8BDXPQXPTiPK89hQGejoT7RdkR2w==}
     engines: {node: '>=18.0.0'}
 
-  '@oclif/plugin-commands@4.1.52':
-    resolution: {integrity: sha512-D0TtZffJEPlkP6pWbhDHG5Yr8nkMA04UX0CCG1VmcFBxSkPUOmG/9PRnPobo8fFahG72z8hqcBoq/jmptJgqCw==}
+  '@oclif/plugin-commands@4.1.57':
+    resolution: {integrity: sha512-8BwSBLOPNZ0O4cpbcYztx2aP1JsE96/RTp4ykA5gzlo78O6W9x3GcSahjbkxY7Budlfdcxl4fzecqBZYY03wpw==}
     engines: {node: '>=18.0.0'}
 
-  '@oclif/plugin-help@6.2.48':
-    resolution: {integrity: sha512-nvGLBtUZUWrHfoAEDRsRZUHKVwptyZ6F+MErdVRLQBo3dja0GCZH8DE33dA7mBux2KOmbxGqop15gyud9HZYhQ==}
+  '@oclif/plugin-help@6.2.50':
+    resolution: {integrity: sha512-rNCG4hUm+kPXFbhJfAVk/fZ3OdWJYwBDASlyX8CqOLP0MssjIGl7iEgfZz7TMuZFa+KucupKU5NRSc0KWfPTQA==}
     engines: {node: '>=18.0.0'}
 
-  '@oclif/plugin-plugins@5.4.67':
-    resolution: {integrity: sha512-hNSNSo3kGxWsU7aRICN82bmpgPkQmjr+SAMrFnlH3v9UchoIG9bBoj5DSSCsoDAShIU118h8xRBOhRyEzq4+Qg==}
+  '@oclif/plugin-plugins@5.4.71':
+    resolution: {integrity: sha512-rEeMZunSwkL5QRIFYF2JLTSCb1iw/wDXE0EADSar/JDyWAI+hUR9xFlJ1kH4Ngc7ccu+SM7iNDVAmvqabo7i6w==}
     engines: {node: '>=18.0.0'}
 
-  '@oclif/table@0.5.7':
-    resolution: {integrity: sha512-iS7gXzOhUf2toij0pxkcD6sPnXzr/j4eLugHwjSKI2+WgytjUycP7A3i6OIvXDrIGMuq8+S7wgZ7tCC1I18q+Q==}
+  '@oclif/table@0.5.9':
+    resolution: {integrity: sha512-/bvSRF38rrZ8O3hsChEKb98bEpmY7GAMeMU5hRkt73RCEoAo1UuRKX4IO0zlkD6UooSs30LfEMJeSU2NZOkndA==}
     engines: {node: '>=18.0.0'}
 
   '@oxc-project/types@0.129.0':
@@ -846,35 +844,35 @@ packages:
   '@popperjs/core@2.11.8':
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
 
-  '@powersync/cli-core@0.9.4':
-    resolution: {integrity: sha512-OVf0GWtKXP0zYXcME1PKXu7oextqToAt9K1H6owvzpAX+l5sDVBFLwvbC2Kg8sxZDeN1VjTNO/fl5Oqpl6kZnQ==}
+  '@powersync/cli-core@0.9.6':
+    resolution: {integrity: sha512-iBqK0tNa4kpqovO2KoeSrYxAQD8WS2a8jOhZFvAq2XdUZrYHv9C4DxS6GKialyoXO2AeMfZVLRalV4HSuJdUCw==}
     engines: {node: '>=18.0.0'}
 
-  '@powersync/cli-plugin-config-edit@0.9.4':
-    resolution: {integrity: sha512-+2MzKsFScEQ3BmqqhQUKpBrwxRREc56tA+G13f6Q8M2NCTzlTnZREuxndT1Tb+j+iXdtHkblechBURUPYvNcnw==}
+  '@powersync/cli-plugin-config-edit@0.9.6':
+    resolution: {integrity: sha512-g+XKp8kuc95102t8r/zk4kLJUI/WfIVQzqn8/qfXwk9rW2rz5bLhdkSiPA+ynA/XjdnOJTRs8NKDQoIr0jnK0A==}
     engines: {node: '>=18.0.0'}
 
-  '@powersync/cli-plugin-docker@0.9.4':
-    resolution: {integrity: sha512-3wSc2RUmAVBn8DldtTbtXdfemYkP8W9+O5AONA0PaqAONsHDmC8vtGZKVF7odGjGy9/p77X1xWvxrtoh43zYLA==}
+  '@powersync/cli-plugin-docker@0.9.6':
+    resolution: {integrity: sha512-47PcHTT/T252cIrNZ/mnaSmHsC+MlNuR7a34tHLW47zfMSWRDJS5m7tekqB9mTr4Qz1280mMi1ezwhMzIHwcqA==}
     engines: {node: '>=18.0.0'}
 
-  '@powersync/cli-schemas@0.9.4':
-    resolution: {integrity: sha512-qUoGdGZSCCXk8EANV724juPyeTq2K4dEHoVPFheZNxROQQzHFUyK+lgJpgcjpa/XF/PDArkfMcIckAJQuMMGfQ==}
+  '@powersync/cli-schemas@0.9.6':
+    resolution: {integrity: sha512-uFAOyvQyy6HyCMtdr/o2B3CSOhiSMDvlayxOBO9SNi5Qs/oPh1k3F7fKHqI8/wabZOeeydy0upoKXJejNtb8cA==}
     engines: {node: '>=18.0.0'}
 
-  '@powersync/common@1.53.1':
-    resolution: {integrity: sha512-WAW/XQKpYPCBC66WIf9VjgLzA0YLpQg1TEMwzpCqKm6BuuLoHh6rLMb3PKJ84foFzUHcyF6thw7fB5VvwyguQw==}
+  '@powersync/common@1.53.2':
+    resolution: {integrity: sha512-y+GtaLL4imFIWOatErIAEozNZPcIkAcA24c2Mso124ZFStOEeP8LJTSMDxPhyK14mzSnBk2dSjrOAjNz7m2B8g==}
 
   '@powersync/kysely-driver@1.3.3':
     resolution: {integrity: sha512-ODktTJvPWjxYDPoyTDaK5n04d5aO8MGYR7QyKXohiHaRK47U1GKCcsT0Ay7nmDT1MOj7dn6pY9wUdKFosACLrA==}
     peerDependencies:
       '@powersync/common': ^1.47.0
 
-  '@powersync/management-client@0.0.6':
-    resolution: {integrity: sha512-s5tvk/3JUw9B1ry0X8YH30sMscqf5xkbGK0XNSZ4X6o0ATtJWxxe97Fgg1HoNTfN2W7lMSyTyZnBdf9jsVOluQ==}
+  '@powersync/management-client@0.1.1':
+    resolution: {integrity: sha512-/A/OLxIdVisC22IRdav//j6K5qENVhf2dDedVUKF7/lwAdcncZZnv2b8lVS+ZFjlpNoJ3RXngXaVwXooAFIffQ==}
 
-  '@powersync/management-types@0.0.5':
-    resolution: {integrity: sha512-sh1vRo1pq0D2oxijiyy0bHz1fIVkuiZkW+hTSyDSumNtbmT18ELe7+Mto29xlCzQ10oJ1YeyskUwpi+ZWzfuIQ==}
+  '@powersync/management-types@0.2.0':
+    resolution: {integrity: sha512-Snbx1ZC5WxieV6R20Ll/wBbJQx5Px5v6KqYWfewFT4w0jLw0NtZT8kkw2HTPcfiOO1L463JBOVcJNiiDxG9BzQ==}
 
   '@powersync/react@1.10.0':
     resolution: {integrity: sha512-orM29qocbF8zYTBM27j9nPNztyplpbNVaw8djpqxl8N2wESqHTbHOKpatg+Fa5aofgjzmrkiGwevJvCbiWYYWQ==}
@@ -882,8 +880,8 @@ packages:
       '@powersync/common': ^1.51.0
       react: '*'
 
-  '@powersync/service-client@0.0.3':
-    resolution: {integrity: sha512-K83tOFdjRyFh76c4CKViRFyGJfBH9wSvtOvF2PxtbajAIPMzZEeunpnFj3vphx8CQyrDFWkR8/1Qa0BiCo30xQ==}
+  '@powersync/service-client@0.0.6':
+    resolution: {integrity: sha512-7IDBDac4ePg9JNFtoL0aDrP5WmDWqw45/kGYl38pXkF6Km0VhVMEUjor/k2+oB05LiC0sfdHf5NXRDRUfK+maw==}
 
   '@powersync/service-jsonbig@0.17.13':
     resolution: {integrity: sha512-S90x8xgYYaiNBi6pnBbSxqiZlXUhEDb10HfTs5maLPVYIlDKXG5YlhP1DVv/csFNCuIuMC1F5ABXnN2rNjfajg==}
@@ -891,11 +889,8 @@ packages:
   '@powersync/service-schema@1.21.0':
     resolution: {integrity: sha512-m5QfEwOMk8Gu+6qNeWqS9RaNDNL8WQb3kaeMyo98egpasWPeQzD2BE1nhzJLpbsVSV9WchnNDDr1jRikvnRjLg==}
 
-  '@powersync/service-sync-rules@0.34.1':
-    resolution: {integrity: sha512-lHn4i3u5waEzGpbhx4A7AtOwXQ5e/Tuk5wS1/jmsbktl9a6mvKjB9UA2RY69/dUmBDbYzrdS+PGD9DBaHoFzCw==}
-
-  '@powersync/service-types@0.15.0':
-    resolution: {integrity: sha512-wIdHCT+vhwoJAMZ414/dwG8fd51+fEWnPbwShkwNE5XTwA0UGOT8aGyVZqzT8PT0sVos5famYYqG203Mjb7q6g==}
+  '@powersync/service-sync-rules@0.36.0':
+    resolution: {integrity: sha512-WlV4pOK1QwsM+6Bvy5Vkq04xmb0E1FcbWgqnQcbVJpKnSGul8osRDoIC/2JSNOauwxTqNXf0Ec8n6tzD9SSWOQ==}
 
   '@powersync/service-types@0.15.2':
     resolution: {integrity: sha512-GXQqCuTME+S1nV9CLbxtgYuAtMGFFLkDubm+DRTNGQqur8wBVzJp3haHCHFBVJ03Bhec+K7AIrB6CTii7b/HJg==}
@@ -903,12 +898,12 @@ packages:
   '@powersync/sync-config-tools@0.1.2':
     resolution: {integrity: sha512-/K/FgVRvOLPZgREKHHf4C9WZ7macygzVSuqW2GvLHaFjbRaEtSgENrCqF06+JdPP14UxkrPkLCyqXfpj9yNVAQ==}
 
-  '@powersync/web@1.38.1':
-    resolution: {integrity: sha512-mr5cd8CLgMJJ3QV5TvZyTSvr+ibc9ib6eU/5p9XQypxYG5fA/YrktSk2yTFzve4R0Y5xBLwRhPd61HeKYTjMjA==}
+  '@powersync/web@1.38.2':
+    resolution: {integrity: sha512-lAHpqTnywK/wy120HSS2O8IRSYYXDAVJV8opGGOcBQZwbCB1h8vHk4vJDyJ012iWq6onUJHnQOD95KHzGRR+pw==}
     hasBin: true
     peerDependencies:
       '@journeyapps/wa-sqlite': ^1.5.0
-      '@powersync/common': ^1.53.1
+      '@powersync/common': ^1.53.2
 
   '@remix-run/router@1.23.2':
     resolution: {integrity: sha512-Ic6m2U/rMjTkhERIa/0ZtXJP17QUi2CbWE7cqx4J58M8aA3QTfW+2UlQ4psvTX9IO1RfNVhK3pcpdjej7L+t2w==}
@@ -1065,6 +1060,9 @@ packages:
   '@types/node@25.7.0':
     resolution: {integrity: sha512-z+pdZyxE+RTQE9AcboAZCb4otwcrvgHD+GlBpPgn0emDVt0ohrTMhAwlr2Wd9nZ+nihhYFxO2pThz3C5qSu2Eg==}
 
+  '@types/node@25.9.1':
+    resolution: {integrity: sha512-xfrlY7UD5rMJk3ZVJP8BNzS28J36YJg+xp+LPXV1TdWxr8uMH5A860QNxYDGQe/ylDSgjxE52Q9VnO7p75tJxg==}
+
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
 
@@ -1092,6 +1090,9 @@ packages:
 
   '@types/react@18.3.28':
     resolution: {integrity: sha512-z9VXpC7MWrhfWipitjNdgCauoMLRdIILQsAEV+ZesIzBq/oUlxk0m3ApZuMFCXdnS4U7KrI+l3WRUEGQ8K1QKw==}
+
+  '@types/react@18.3.29':
+    resolution: {integrity: sha512-ch0qJdr2JY0r04NXSprbK6TXOgnaJ1Tz23fm5W+z0/CBah6BSBc3n96h7K9GOtwh0HrilNWHIBzE1Ko4Dcw/Wg==}
 
   '@types/send@1.2.1':
     resolution: {integrity: sha512-arsCikDvlU99zl1g69TcAB3mzZPpxgw0UQnaHeC1Nwb015xp8bknZv5rIfri9xTOcMuaVgvabfIRA7PSZVuZIQ==}
@@ -1256,8 +1257,8 @@ packages:
   bn.js@4.12.3:
     resolution: {integrity: sha512-fGTi3gxV/23FTYdAoUtLYp6qySe2KE3teyZitipKNRuVYcBkoP/bB3guXN/XVKUe9mxCHXnc9C4ocyz8OmgN0g==}
 
-  brace-expansion@2.1.0:
-    resolution: {integrity: sha512-TN1kCZAgdgweJhWWpgKYrQaMNHcDULHkWwQIspdtjV4Y5aurRdZpjAqn6yX3FPqTA9ngHCc4hJxMAMgGfve85w==}
+  brace-expansion@2.1.1:
+    resolution: {integrity: sha512-WR1cURNjuvBLMZBMbqM0UoE+WAfdUcEV1ccD8PVBVOI+Z3ND4+SZbN8RsfT2bMuG1qwz5RFvPukSZm5fF2D5eA==}
 
   brace-expansion@5.0.6:
     resolution: {integrity: sha512-kLpxurY4Z4r9sgMsyG0Z9uzsBlgiU/EFKhj/h91/8yHu0edo7XuixOIH3VcJ8kkxs6/jPzoI6U9Vj3WqbMQ94g==}
@@ -2054,8 +2055,8 @@ packages:
     resolution: {integrity: sha512-ppwTtiJZq0O/ai0z7yfudtBpWIoxM8yE6nHi1X47eFR2EWORqfbu6CnPlNsjeN683eT0qG6H/Pyf9fCcvjnnnQ==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  npm@11.14.1:
-    resolution: {integrity: sha512-aopNZ0eEl6LbxoFcrXLmTEPzNBNxfiQnVgR9RmJBqzm+5h5pFoOmRljpRJbsXxocBeSl7GLcx3MoDf2UlEOjZw==}
+  npm@11.16.0:
+    resolution: {integrity: sha512-A74XL8OxmcegZDMWPkWb5bEQppg8HdYwW3rBD2sPoS4UQHVajfaxBkqyzLeJ3wR0kZ+5xoTjItxXaF7eIXUsyw==}
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
     bundledDependencies:
@@ -2308,8 +2309,8 @@ packages:
     resolution: {integrity: sha512-dM0jVuXJPsDN6DvRpea484tCUaMiXWjuCn++HGTqUWzGDjv5tZkEZldAJ/UMlqRYGFrD/etByo4/xOuC/snX2A==}
     engines: {node: '>=20'}
 
-  powersync@0.9.4:
-    resolution: {integrity: sha512-azuZsGxFnSxvvcFKvLmRfyN/efHiLbnVBFynxLAEmj6m19ymOiE1usAKsnl1KZL7/ooiNa5YDXDVAR8oH+v2Bw==}
+  powersync@0.9.6:
+    resolution: {integrity: sha512-EoXlqOTKnhtenH45p3XL1s/PJKGzqH3ZGcbi1eLEgxfo/s0Yvy45/jRZrr3PoOiBCyer3CPdiSeJhccm2cdM3g==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -2498,6 +2499,11 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  semver@7.8.1:
+    resolution: {integrity: sha512-rkVq3IXh+4FDGch+KwzX3aV9W3kO54GyEgpvBzSyctDA6Xtd7RJQV1xmXbeQp5v7+VzLOfVqiutSE6GICgPFvg==}
+    engines: {node: '>=10'}
+    hasBin: true
+
   set-cookie-parser@2.7.2:
     resolution: {integrity: sha512-oeM1lpU/UvhTxw+g3cIfxXHyJRc/uidd3yK1P242gzHds0udQBYzs3y8j4gCCW+ZJ7ad0yctld8RYO+bdurlvw==}
 
@@ -2647,6 +2653,10 @@ packages:
     resolution: {integrity: sha512-pn99VhoACYR8nFHhxqix+uvsbXineAasWm5ojXoN8xEwK5Kd3/TrhNn1wByuD52UxWRLy8pu+kRMniEi6Eq9Zg==}
     engines: {node: '>=12.0.0'}
 
+  tinyglobby@0.2.17:
+    resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
+    engines: {node: '>=12.0.0'}
+
   tinyrainbow@3.1.0:
     resolution: {integrity: sha512-Bf+ILmBgretUrdJxzXM0SgXLZ3XfiaUuOj/IKQHuTXip+05Xn+uyEYdVg0kYDipTBcLrCVyUzAPz7QmArb0mmw==}
     engines: {node: '>=14.0.0'}
@@ -2697,15 +2707,14 @@ packages:
   undici-types@7.21.0:
     resolution: {integrity: sha512-w9IMgQrz4O0YN1LtB7K5P63vhlIOvC7opSmouCJ+ZywlPAlO9gIkJ+otk6LvGpAs2wg4econaCz3TvQ9xPoyuQ==}
 
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
-
-  uuid@11.1.1:
-    resolution: {integrity: sha512-vIYxrBCC/N/K+Js3qSN88go7kIfNPssr/hHCesKCQNAjmgvYS2oqr69kIufEG+O4+PfezOH4EbIeHCfFov8ZgQ==}
-    hasBin: true
 
   uuid@13.0.2:
     resolution: {integrity: sha512-vzi9uRZ926x4XV73S/4qQaTwPXM2JBj6/6lI/byHH1jOpCzb0zDbfytgA9LcN/hzb2l7WQSQnxITOVx5un/wGw==}
@@ -2849,8 +2858,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.20.1:
-    resolution: {integrity: sha512-It4dO0K5v//JtTXuPkfEOaI3uUN87iYPnqo/ZzqCoG3g8uhA66QUMs/SrM0YK7/NAu+r4LMh/9dq2A7k+rHs+w==}
+  ws@8.21.0:
+    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2921,9 +2930,9 @@ snapshots:
       '@types/json-schema': 7.0.15
       js-yaml: 4.1.1
 
-  '@babel/code-frame@7.29.0':
+  '@babel/code-frame@7.29.7':
     dependencies:
-      '@babel/helper-validator-identifier': 7.28.5
+      '@babel/helper-validator-identifier': 7.29.7
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
@@ -2948,6 +2957,8 @@ snapshots:
 
   '@babel/helper-validator-identifier@7.28.5': {}
 
+  '@babel/helper-validator-identifier@7.29.7': {}
+
   '@babel/parser@7.29.3':
     dependencies:
       '@babel/types': 7.29.0
@@ -2956,13 +2967,13 @@ snapshots:
 
   '@babel/template@7.28.6':
     dependencies:
-      '@babel/code-frame': 7.29.0
+      '@babel/code-frame': 7.29.7
       '@babel/parser': 7.29.3
       '@babel/types': 7.29.0
 
   '@babel/traverse@7.29.0':
     dependencies:
-      '@babel/code-frame': 7.29.0
+      '@babel/code-frame': 7.29.7
       '@babel/generator': 7.29.1
       '@babel/helper-globals': 7.28.0
       '@babel/parser': 7.29.3
@@ -3196,146 +3207,134 @@ snapshots:
 
   '@inquirer/ansi@1.0.2': {}
 
-  '@inquirer/checkbox@4.3.2(@types/node@25.7.0)':
+  '@inquirer/checkbox@4.3.2(@types/node@25.9.1)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/confirm@5.1.21(@types/node@25.7.0)':
+  '@inquirer/confirm@5.1.21(@types/node@25.9.1)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/core@10.3.2(@types/node@25.7.0)':
+  '@inquirer/core@10.3.2(@types/node@25.9.1)':
     dependencies:
       '@inquirer/ansi': 1.0.2
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
       cli-width: 4.1.0
       mute-stream: 2.0.0
       signal-exit: 4.1.0
       wrap-ansi: 6.2.0
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/editor@4.2.23(@types/node@25.7.0)':
+  '@inquirer/editor@4.2.23(@types/node@25.9.1)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/external-editor': 1.0.3(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/external-editor': 1.0.3(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/expand@4.0.23(@types/node@25.7.0)':
+  '@inquirer/expand@4.0.23(@types/node@25.9.1)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/external-editor@1.0.3(@types/node@25.7.0)':
+  '@inquirer/external-editor@1.0.3(@types/node@25.9.1)':
     dependencies:
       chardet: 2.1.1
       iconv-lite: 0.7.2
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
   '@inquirer/figures@1.0.15': {}
 
-  '@inquirer/input@4.3.1(@types/node@25.7.0)':
+  '@inquirer/input@4.3.1(@types/node@25.9.1)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/number@3.0.23(@types/node@25.7.0)':
+  '@inquirer/number@3.0.23(@types/node@25.9.1)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/password@4.0.23(@types/node@25.7.0)':
-    dependencies:
-      '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
-    optionalDependencies:
-      '@types/node': 25.7.0
-
-  '@inquirer/prompts@7.10.1(@types/node@25.7.0)':
-    dependencies:
-      '@inquirer/checkbox': 4.3.2(@types/node@25.7.0)
-      '@inquirer/confirm': 5.1.21(@types/node@25.7.0)
-      '@inquirer/editor': 4.2.23(@types/node@25.7.0)
-      '@inquirer/expand': 4.0.23(@types/node@25.7.0)
-      '@inquirer/input': 4.3.1(@types/node@25.7.0)
-      '@inquirer/number': 3.0.23(@types/node@25.7.0)
-      '@inquirer/password': 4.0.23(@types/node@25.7.0)
-      '@inquirer/rawlist': 4.1.11(@types/node@25.7.0)
-      '@inquirer/search': 3.2.2(@types/node@25.7.0)
-      '@inquirer/select': 4.4.2(@types/node@25.7.0)
-    optionalDependencies:
-      '@types/node': 25.7.0
-
-  '@inquirer/rawlist@4.1.11(@types/node@25.7.0)':
-    dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
-      yoctocolors-cjs: 2.1.3
-    optionalDependencies:
-      '@types/node': 25.7.0
-
-  '@inquirer/search@3.2.2(@types/node@25.7.0)':
-    dependencies:
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
-      yoctocolors-cjs: 2.1.3
-    optionalDependencies:
-      '@types/node': 25.7.0
-
-  '@inquirer/select@4.4.2(@types/node@25.7.0)':
+  '@inquirer/password@4.0.23(@types/node@25.9.1)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@25.7.0)
-      '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@25.7.0)
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
+    optionalDependencies:
+      '@types/node': 25.9.1
+
+  '@inquirer/prompts@7.10.1(@types/node@25.9.1)':
+    dependencies:
+      '@inquirer/checkbox': 4.3.2(@types/node@25.9.1)
+      '@inquirer/confirm': 5.1.21(@types/node@25.9.1)
+      '@inquirer/editor': 4.2.23(@types/node@25.9.1)
+      '@inquirer/expand': 4.0.23(@types/node@25.9.1)
+      '@inquirer/input': 4.3.1(@types/node@25.9.1)
+      '@inquirer/number': 3.0.23(@types/node@25.9.1)
+      '@inquirer/password': 4.0.23(@types/node@25.9.1)
+      '@inquirer/rawlist': 4.1.11(@types/node@25.9.1)
+      '@inquirer/search': 3.2.2(@types/node@25.9.1)
+      '@inquirer/select': 4.4.2(@types/node@25.9.1)
+    optionalDependencies:
+      '@types/node': 25.9.1
+
+  '@inquirer/rawlist@4.1.11(@types/node@25.9.1)':
+    dependencies:
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
-  '@inquirer/type@3.0.10(@types/node@25.7.0)':
-    optionalDependencies:
-      '@types/node': 25.7.0
-
-  '@journeyapps-labs/common-sdk@1.0.2(@types/json-schema@7.0.15)':
+  '@inquirer/search@3.2.2(@types/node@25.9.1)':
     dependencies:
-      '@journeyapps-labs/micro-errors': 1.0.1
-      '@journeyapps-labs/micro-streaming': 1.0.1(@types/json-schema@7.0.15)
-      '@types/node': 24.12.4
-      agentkeepalive: 4.6.0
-      bson: 6.10.4
-      lodash: 4.18.1
-      uuid: 13.0.2
-    transitivePeerDependencies:
-      - '@types/json-schema'
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/figures': 1.0.15
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
+      yoctocolors-cjs: 2.1.3
+    optionalDependencies:
+      '@types/node': 25.9.1
+
+  '@inquirer/select@4.4.2(@types/node@25.9.1)':
+    dependencies:
+      '@inquirer/ansi': 1.0.2
+      '@inquirer/core': 10.3.2(@types/node@25.9.1)
+      '@inquirer/figures': 1.0.15
+      '@inquirer/type': 3.0.10(@types/node@25.9.1)
+      yoctocolors-cjs: 2.1.3
+    optionalDependencies:
+      '@types/node': 25.9.1
+
+  '@inquirer/type@3.0.10(@types/node@25.9.1)':
+    optionalDependencies:
+      '@types/node': 25.9.1
 
   '@journeyapps-labs/common-sdk@1.0.4(@types/json-schema@7.0.15)':
     dependencies:
       '@journeyapps-labs/micro-errors': 1.0.1
       '@journeyapps-labs/micro-streaming': 1.0.2(@types/json-schema@7.0.15)
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
       agentkeepalive: 4.6.0
       bson: 7.2.0
       lodash: 4.18.1
@@ -3365,15 +3364,6 @@ snapshots:
       bson: 6.10.4
       ts-codec: 1.3.0
       zod: 4.4.3
-    transitivePeerDependencies:
-      - '@types/json-schema'
-
-  '@journeyapps-labs/micro-streaming@1.0.1(@types/json-schema@7.0.15)':
-    dependencies:
-      '@journeyapps-labs/micro-errors': 1.0.1
-      '@journeyapps-labs/micro-schema': 1.0.3(@types/json-schema@7.0.15)
-      '@types/express': 5.0.6
-      bson: 6.10.4
     transitivePeerDependencies:
       - '@types/json-schema'
 
@@ -3546,7 +3536,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.2
     optional: true
 
-  '@oclif/core@4.11.2':
+  '@oclif/core@4.11.4':
     dependencies:
       ansi-escapes: 4.3.2
       ansis: 3.17.0
@@ -3559,27 +3549,27 @@ snapshots:
       is-wsl: 2.2.0
       lilconfig: 3.1.3
       minimatch: 10.2.5
-      semver: 7.8.0
+      semver: 7.8.1
       string-width: 4.2.3
       supports-color: 8.1.1
-      tinyglobby: 0.2.16
+      tinyglobby: 0.2.17
       widest-line: 3.1.0
       wordwrap: 1.0.0
       wrap-ansi: 7.0.0
 
-  '@oclif/plugin-autocomplete@3.2.49':
+  '@oclif/plugin-autocomplete@3.2.50':
     dependencies:
-      '@oclif/core': 4.11.2
+      '@oclif/core': 4.11.4
       ansis: 3.17.0
       debug: 4.4.3(supports-color@8.1.1)
       ejs: 3.1.10
     transitivePeerDependencies:
       - supports-color
 
-  '@oclif/plugin-commands@4.1.52':
+  '@oclif/plugin-commands@4.1.57':
     dependencies:
-      '@oclif/core': 4.11.2
-      '@oclif/table': 0.5.7
+      '@oclif/core': 4.11.4
+      '@oclif/table': 0.5.9
       lodash: 4.18.1
       object-treeify: 4.0.1
     transitivePeerDependencies:
@@ -3587,32 +3577,32 @@ snapshots:
       - react-devtools-core
       - utf-8-validate
 
-  '@oclif/plugin-help@6.2.48':
+  '@oclif/plugin-help@6.2.50':
     dependencies:
-      '@oclif/core': 4.11.2
+      '@oclif/core': 4.11.4
 
-  '@oclif/plugin-plugins@5.4.67':
+  '@oclif/plugin-plugins@5.4.71':
     dependencies:
-      '@oclif/core': 4.11.2
+      '@oclif/core': 4.11.4
       ansis: 3.17.0
       debug: 4.4.3(supports-color@8.1.1)
-      npm: 11.14.1
+      npm: 11.16.0
       npm-package-arg: 11.0.3
       npm-run-path: 5.3.0
       object-treeify: 4.0.1
-      semver: 7.8.0
+      semver: 7.8.1
       validate-npm-package-name: 5.0.1
       which: 4.0.0
       yarn: 1.22.22
     transitivePeerDependencies:
       - supports-color
 
-  '@oclif/table@0.5.7':
+  '@oclif/table@0.5.9':
     dependencies:
-      '@types/react': 18.3.28
+      '@types/react': 18.3.29
       change-case: 5.4.4
       cli-truncate: 4.0.0
-      ink: 5.0.1(@types/react@18.3.28)(react@18.3.1)
+      ink: 5.0.1(@types/react@18.3.29)(react@18.3.1)
       natural-orderby: 3.0.2
       object-hash: 3.0.0
       react: 18.3.1
@@ -3632,25 +3622,25 @@ snapshots:
 
   '@popperjs/core@2.11.8': {}
 
-  '@powersync/cli-core@0.9.4(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
+  '@powersync/cli-core@0.9.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
     dependencies:
-      '@journeyapps-labs/common-sdk': 1.0.2(@types/json-schema@7.0.15)
+      '@journeyapps-labs/common-sdk': 1.0.4(@types/json-schema@7.0.15)
       '@journeyapps-labs/micro-errors': 1.0.1
-      '@oclif/core': 4.11.2
-      '@powersync/cli-schemas': 0.9.4(babel-plugin-macros@3.1.0)
-      '@powersync/management-client': 0.0.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
-      '@powersync/management-types': 0.0.5(babel-plugin-macros@3.1.0)
-      '@powersync/service-client': 0.0.3(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@oclif/core': 4.11.4
+      '@powersync/cli-schemas': 0.9.6(babel-plugin-macros@3.1.0)
+      '@powersync/management-client': 0.1.1(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@powersync/management-types': 0.2.0(babel-plugin-macros@3.1.0)
+      '@powersync/service-client': 0.0.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
       keychain: 1.5.0
       yaml: 2.9.0
     transitivePeerDependencies:
       - '@types/json-schema'
       - babel-plugin-macros
 
-  '@powersync/cli-plugin-config-edit@0.9.4(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
+  '@powersync/cli-plugin-config-edit@0.9.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
     dependencies:
-      '@oclif/core': 4.11.2
-      '@powersync/cli-core': 0.9.4(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@oclif/core': 4.11.4
+      '@powersync/cli-core': 0.9.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
       open: 11.0.0
       wait-port: 1.1.0
     transitivePeerDependencies:
@@ -3658,12 +3648,12 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  '@powersync/cli-plugin-docker@0.9.4(@types/json-schema@7.0.15)(@types/node@25.7.0)(babel-plugin-macros@3.1.0)':
+  '@powersync/cli-plugin-docker@0.9.6(@types/json-schema@7.0.15)(@types/node@25.9.1)(babel-plugin-macros@3.1.0)':
     dependencies:
-      '@inquirer/prompts': 7.10.1(@types/node@25.7.0)
-      '@oclif/core': 4.11.2
-      '@powersync/cli-core': 0.9.4(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
-      '@powersync/cli-schemas': 0.9.4(babel-plugin-macros@3.1.0)
+      '@inquirer/prompts': 7.10.1(@types/node@25.9.1)
+      '@oclif/core': 4.11.4
+      '@powersync/cli-core': 0.9.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@powersync/cli-schemas': 0.9.6(babel-plugin-macros@3.1.0)
       '@powersync/service-schema': 1.21.0
       '@powersync/service-types': 0.15.2(babel-plugin-macros@3.1.0)
       yaml: 2.9.0
@@ -3672,9 +3662,9 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  '@powersync/cli-schemas@0.9.4(babel-plugin-macros@3.1.0)':
+  '@powersync/cli-schemas@0.9.6(babel-plugin-macros@3.1.0)':
     dependencies:
-      '@powersync/management-types': 0.0.5(babel-plugin-macros@3.1.0)
+      '@powersync/management-types': 0.2.0(babel-plugin-macros@3.1.0)
       '@powersync/service-schema': 1.21.0
       '@powersync/service-types': 0.15.2(babel-plugin-macros@3.1.0)
       ajv: 8.20.0
@@ -3683,42 +3673,42 @@ snapshots:
     transitivePeerDependencies:
       - babel-plugin-macros
 
-  '@powersync/common@1.53.1':
+  '@powersync/common@1.53.2':
     dependencies:
       event-iterator: 2.0.0
       js-logger: 1.6.1
 
-  '@powersync/kysely-driver@1.3.3(patch_hash=1f0d58840f3be5efa23894c0332e7f7976edf66160c761a995529abb07431d24)(@powersync/common@1.53.1)':
+  '@powersync/kysely-driver@1.3.3(patch_hash=1f0d58840f3be5efa23894c0332e7f7976edf66160c761a995529abb07431d24)(@powersync/common@1.53.2)':
     dependencies:
-      '@powersync/common': 1.53.1
+      '@powersync/common': 1.53.2
       kysely: 0.28.17
 
-  '@powersync/management-client@0.0.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
+  '@powersync/management-client@0.1.1(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
     dependencies:
       '@journeyapps-labs/common-sdk': 1.0.4(@types/json-schema@7.0.15)
-      '@powersync/management-types': 0.0.5(babel-plugin-macros@3.1.0)
+      '@powersync/management-types': 0.2.0(babel-plugin-macros@3.1.0)
     transitivePeerDependencies:
       - '@types/json-schema'
       - babel-plugin-macros
 
-  '@powersync/management-types@0.0.5(babel-plugin-macros@3.1.0)':
+  '@powersync/management-types@0.2.0(babel-plugin-macros@3.1.0)':
     dependencies:
       '@journeyapps-labs/micro-codecs': 1.0.3
-      '@powersync/service-types': 0.15.0(babel-plugin-macros@3.1.0)
+      '@powersync/service-types': 0.15.2(babel-plugin-macros@3.1.0)
       bson: 6.10.4
       ts-codec: 1.3.0
     transitivePeerDependencies:
       - babel-plugin-macros
 
-  '@powersync/react@1.10.0(@powersync/common@1.53.1)(react@18.3.1)':
+  '@powersync/react@1.10.0(@powersync/common@1.53.2)(react@18.3.1)':
     dependencies:
-      '@powersync/common': 1.53.1
+      '@powersync/common': 1.53.2
       react: 18.3.1
 
-  '@powersync/service-client@0.0.3(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
+  '@powersync/service-client@0.0.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)':
     dependencies:
       '@journeyapps-labs/common-sdk': 1.0.4(@types/json-schema@7.0.15)
-      '@powersync/service-types': 0.15.0(babel-plugin-macros@3.1.0)
+      '@powersync/service-types': 0.15.2(babel-plugin-macros@3.1.0)
     transitivePeerDependencies:
       - '@types/json-schema'
       - babel-plugin-macros
@@ -3729,22 +3719,14 @@ snapshots:
 
   '@powersync/service-schema@1.21.0': {}
 
-  '@powersync/service-sync-rules@0.34.1':
+  '@powersync/service-sync-rules@0.36.0':
     dependencies:
       '@powersync/service-jsonbig': 0.17.13
       '@syncpoint/wkx': 0.5.2
       ajv: 8.20.0
       pgsql-ast-parser: 11.2.0
-      uuid: 11.1.1
+      uuid: 14.0.0
       yaml: 2.9.0
-
-  '@powersync/service-types@0.15.0(babel-plugin-macros@3.1.0)':
-    dependencies:
-      dedent: 1.7.2(babel-plugin-macros@3.1.0)
-      ts-codec: 1.3.0
-      uri-js: 4.4.1
-    transitivePeerDependencies:
-      - babel-plugin-macros
 
   '@powersync/service-types@0.15.2(babel-plugin-macros@3.1.0)':
     dependencies:
@@ -3756,10 +3738,10 @@ snapshots:
 
   '@powersync/sync-config-tools@0.1.2': {}
 
-  '@powersync/web@1.38.1(@journeyapps/wa-sqlite@1.7.0)(@powersync/common@1.53.1)':
+  '@powersync/web@1.38.2(@journeyapps/wa-sqlite@1.7.0)(@powersync/common@1.53.2)':
     dependencies:
       '@journeyapps/wa-sqlite': 1.7.0
-      '@powersync/common': 1.53.1
+      '@powersync/common': 1.53.2
       comlink: 4.4.2
       commander: 12.1.0
 
@@ -3832,7 +3814,7 @@ snapshots:
   '@types/body-parser@1.19.6':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3841,7 +3823,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
   '@types/deep-eql@4.0.2': {}
 
@@ -3849,7 +3831,7 @@ snapshots:
 
   '@types/express-serve-static-core@5.1.1':
     dependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -3879,6 +3861,10 @@ snapshots:
     dependencies:
       undici-types: 7.21.0
 
+  '@types/node@25.9.1':
+    dependencies:
+      undici-types: 7.24.6
+
   '@types/parse-json@4.0.2': {}
 
   '@types/pg@8.20.0':
@@ -3906,14 +3892,19 @@ snapshots:
       '@types/prop-types': 15.7.15
       csstype: 3.2.3
 
+  '@types/react@18.3.29':
+    dependencies:
+      '@types/prop-types': 15.7.15
+      csstype: 3.2.3
+
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
   '@types/serve-static@2.2.0':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 25.7.0
+      '@types/node': 25.9.1
 
   '@types/uuid@11.0.0':
     dependencies:
@@ -4045,7 +4036,7 @@ snapshots:
 
   better-ajv-errors@2.0.3(ajv@8.20.0):
     dependencies:
-      '@babel/code-frame': 7.29.0
+      '@babel/code-frame': 7.29.7
       '@humanwhocodes/momoa': 2.0.4
       ajv: 8.20.0
       chalk: 4.1.2
@@ -4071,7 +4062,7 @@ snapshots:
 
   bn.js@4.12.3: {}
 
-  brace-expansion@2.1.0:
+  brace-expansion@2.1.1:
     dependencies:
       balanced-match: 1.0.2
 
@@ -4481,7 +4472,7 @@ snapshots:
 
   ini@1.3.8: {}
 
-  ink@5.0.1(@types/react@18.3.28)(react@18.3.1):
+  ink@5.0.1(@types/react@18.3.29)(react@18.3.1):
     dependencies:
       '@alcalzone/ansi-tokenize': 0.1.3
       ansi-escapes: 7.3.0
@@ -4506,10 +4497,10 @@ snapshots:
       type-fest: 4.41.0
       widest-line: 5.0.0
       wrap-ansi: 9.0.2
-      ws: 8.20.1
+      ws: 8.21.0
       yoga-wasm-web: 0.3.3
     optionalDependencies:
-      '@types/react': 18.3.28
+      '@types/react': 18.3.29
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -4739,7 +4730,7 @@ snapshots:
 
   minimatch@5.1.9:
     dependencies:
-      brace-expansion: 2.1.0
+      brace-expansion: 2.1.1
 
   minimist@1.2.8: {}
 
@@ -4770,7 +4761,7 @@ snapshots:
 
   node-abi@3.92.0:
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.1
 
   node-addon-api@8.7.0: {}
 
@@ -4784,14 +4775,14 @@ snapshots:
     dependencies:
       hosted-git-info: 7.0.2
       proc-log: 4.2.0
-      semver: 7.8.0
+      semver: 7.8.1
       validate-npm-package-name: 5.0.1
 
   npm-run-path@5.3.0:
     dependencies:
       path-key: 4.0.0
 
-  npm@11.14.1: {}
+  npm@11.16.0: {}
 
   object-assign@4.1.1: {}
 
@@ -4851,7 +4842,7 @@ snapshots:
 
   parse-json@5.2.0:
     dependencies:
-      '@babel/code-frame': 7.29.0
+      '@babel/code-frame': 7.29.7
       error-ex: 1.3.4
       json-parse-even-better-errors: 2.3.1
       lines-and-columns: 1.2.4
@@ -4964,23 +4955,23 @@ snapshots:
 
   powershell-utils@0.1.0: {}
 
-  powersync@0.9.4(@types/json-schema@7.0.15)(@types/node@25.7.0)(babel-plugin-macros@3.1.0):
+  powersync@0.9.6(@types/json-schema@7.0.15)(@types/node@25.9.1)(babel-plugin-macros@3.1.0):
     dependencies:
       '@fastify/cors': 10.1.0
-      '@inquirer/prompts': 7.10.1(@types/node@25.7.0)
+      '@inquirer/prompts': 7.10.1(@types/node@25.9.1)
       '@journeyapps-labs/common-utils': 1.0.1
-      '@oclif/core': 4.11.2
-      '@oclif/plugin-autocomplete': 3.2.49
-      '@oclif/plugin-commands': 4.1.52
-      '@oclif/plugin-help': 6.2.48
-      '@oclif/plugin-plugins': 5.4.67
-      '@powersync/cli-core': 0.9.4(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
-      '@powersync/cli-plugin-config-edit': 0.9.4(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
-      '@powersync/cli-plugin-docker': 0.9.4(@types/json-schema@7.0.15)(@types/node@25.7.0)(babel-plugin-macros@3.1.0)
-      '@powersync/cli-schemas': 0.9.4(babel-plugin-macros@3.1.0)
-      '@powersync/management-client': 0.0.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
-      '@powersync/management-types': 0.0.5(babel-plugin-macros@3.1.0)
-      '@powersync/service-sync-rules': 0.34.1
+      '@oclif/core': 4.11.4
+      '@oclif/plugin-autocomplete': 3.2.50
+      '@oclif/plugin-commands': 4.1.57
+      '@oclif/plugin-help': 6.2.50
+      '@oclif/plugin-plugins': 5.4.71
+      '@powersync/cli-core': 0.9.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@powersync/cli-plugin-config-edit': 0.9.6(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@powersync/cli-plugin-docker': 0.9.6(@types/json-schema@7.0.15)(@types/node@25.9.1)(babel-plugin-macros@3.1.0)
+      '@powersync/cli-schemas': 0.9.6(babel-plugin-macros@3.1.0)
+      '@powersync/management-client': 0.1.1(@types/json-schema@7.0.15)(babel-plugin-macros@3.1.0)
+      '@powersync/management-types': 0.2.0(babel-plugin-macros@3.1.0)
+      '@powersync/service-sync-rules': 0.36.0
       '@powersync/service-types': 0.15.2(babel-plugin-macros@3.1.0)
       '@powersync/sync-config-tools': 0.1.2
       bson: 7.2.0
@@ -5198,6 +5189,8 @@ snapshots:
 
   semver@7.8.0: {}
 
+  semver@7.8.1: {}
+
   set-cookie-parser@2.7.2: {}
 
   shebang-command@2.0.0:
@@ -5342,6 +5335,11 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.4)
       picomatch: 4.0.4
 
+  tinyglobby@0.2.17:
+    dependencies:
+      fdir: 6.5.0(picomatch@4.0.4)
+      picomatch: 4.0.4
+
   tinyrainbow@3.1.0: {}
 
   to-regex-range@5.0.1:
@@ -5376,13 +5374,13 @@ snapshots:
 
   undici-types@7.21.0: {}
 
+  undici-types@7.24.6: {}
+
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
 
   util-deprecate@1.0.2: {}
-
-  uuid@11.1.1: {}
 
   uuid@13.0.2: {}
 
@@ -5482,7 +5480,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.20.1: {}
+  ws@8.21.0: {}
 
   wsl-utils@0.3.1:
     dependencies:
